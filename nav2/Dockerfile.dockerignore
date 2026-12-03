@@ -1,0 +1,7 @@
+**
+!nav2/
+!nav2/current/
+!nav2/current/benchmarks.patch
+!nav2/current/footprint.patch
+!tools/
+!tools/report_costcritic.py

@@ -19,6 +19,44 @@
 
 Для пересчёта таблицы запустите в корне Fleet MPPI `uv run --no-project python tools/report_costcritic.py`. Чтобы обработать свой прогон, передайте путь к каталогу с двумя одноимёнными JSON-файлами. Для перестроения графика из опубликованных данных выполните `uv run --project mpp --frozen python tools/plot_costcritic.py`.
 
+## Запуск на Ubuntu x86-64 в Docker
+
+Проверьте архитектуру и наличие Docker. Для этого стенда `uname -m` должен вывести `x86_64`.
+
+```bash
+uname -m
+docker --version
+docker buildx version
+```
+
+Если Docker отсутствует, установите пакеты Ubuntu. Если Docker уже установлен и отсутствует только Buildx, установите `docker-buildx` для пакета `docker.io` или `docker-buildx-plugin` для Docker из репозитория Docker.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y docker.io docker-buildx
+sudo systemctl enable --now docker
+```
+
+Из корня клона Fleet MPPI запустите команду ниже. Скрипт попробует `sudo docker`, если обычный запуск Docker недоступен. Запускайте сам скрипт под своим пользователем. Первый запуск скачивает ROS 2 Rolling и собирает Nav2 внутри Docker. По умолчанию сборка использует два параллельных задания. При нехватке памяти запустите с `BUILD_JOBS=1`.
+
+```bash
+if run_dir=$(bash tools/run_costcritic_x86.sh); then
+    cat "$run_dir/summary.md"
+fi
+```
+
+Каталог `nav2/runs/` содержит отдельную папку для каждого запуска. В ней сохраняются сырые JSON двух сборок, `equivalence.txt` с проверкой корректности, `summary.md` с таблицей, `environment.txt` с параметрами машины и сборок, а также локальные журналы. При ошибке скрипт завершится с ненулевым кодом и сохранит уже созданные файлы по пути, выведенному в начале.
+
+Чтобы отправить успешный прогон в GitHub, выполните в том же терминале после появления таблицы. Для `git push` нужен аккаунт с правом записи.
+
+```bash
+test -s "${run_dir:?Сначала запустите бенчмарк}/summary.md" &&
+git switch -c "results/${run_dir##*/}" &&
+git add -- "$run_dir" &&
+git commit -m "Record Ubuntu x86-64 CostCritic benchmark" &&
+git push -u origin HEAD
+```
+
 ## Сборка
 
 Нужна среда ROS 2 Rolling с colcon, зависимостями Nav2 и Google Benchmark. Ниже `LAB` — абсолютный путь к Fleet MPPI. Выполняйте команды в новом пустом ROS-пространстве. Измерительный патч добавляет две программы и опцию сборки. Контроллер в первом прогоне собирается из оригинальных исходников.

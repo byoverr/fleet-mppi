@@ -71,6 +71,8 @@ uv run --project mpp --frozen python tools/plot_scenes.py
 
 [Штатный Nav2](nav2/current/upstream.json) · [Опытная сборка](nav2/current/paired.json) · [Протокол корректности](nav2/current/equivalence.txt) · [Координаты на карте](nav2/current/scenes.csv) · [Патч контроллера](nav2/current/footprint.patch)
 
+Повторить сравнение на Ubuntu x86-64 можно командой `bash tools/run_costcritic_x86.sh`. [Установка Docker и сохранение результатов](nav2/current/README.md#запуск-на-ubuntu-x86-64-в-docker).
+
 <details>
 <summary>Сборка Nav2 и повтор измерений с нуля</summary>
 

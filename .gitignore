@@ -4,3 +4,4 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 literature_txt/
+nav2/runs/*/*.log
