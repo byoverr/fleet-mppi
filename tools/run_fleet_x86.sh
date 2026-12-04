@@ -8,11 +8,11 @@ if (( $# > 1 )) || [[ $profile != full && $profile != smoke ]]; then
 fi
 platform=linux/amd64
 engine_arch='x86_64|amd64'
-if [[ $profile == smoke && $(uname -m) == arm64 ]]; then
+if [[ $(uname -s) == Darwin && $(uname -m) == arm64 ]]; then
     platform=linux/arm64
     engine_arch='aarch64|arm64'
 elif [[ $(uname -s) != Linux || $(uname -m) != x86_64 ]]; then
-    echo "The full protocol requires a native Linux x86-64 host." >&2
+    echo "Use a native Linux x86-64 host or an Apple Silicon Mac with Docker Desktop." >&2
     exit 1
 fi
 
@@ -83,6 +83,17 @@ clean_docker() {
     return "$failed"
 }
 
+remove_run_files() {
+    # Delete the expected files from this mktemp directory only.
+    rm -f -- "$results/"{build.log,cleanup.log,environment.txt,status.txt,plan.csv,fleet.log} \
+        "$results/"{upstream.json,paired.json,upstream.log,paired.log,equivalence.txt,costcritic.md,summary.md} \
+        "$results"/commands/*.csv || return 1
+    if [[ -d $results/commands ]]; then
+        rmdir -- "$results/commands" || return 1
+    fi
+    rmdir -- "$results"
+}
+
 finalize() {
     local original_status=$1 status=$1 cleanup_status=0 archive
     trap - EXIT
@@ -94,7 +105,10 @@ finalize() {
     if tar -czf "$archive.partial" -C "$tmp_root" "$id" &&
         tar -tzf "$archive.partial" >/dev/null &&
         mv "$archive.partial" "$archive"; then
-        rm -rf -- "$results"
+        if ! remove_run_files; then
+            echo "Archive is ready. Temporary files remain at $results" >&2
+            status=1
+        fi
         printf '%s\n' "$archive"
     else
         echo "Archive failed. Results kept at $results" >&2
