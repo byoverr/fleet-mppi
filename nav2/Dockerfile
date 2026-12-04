@@ -31,7 +31,10 @@ ENV OMP_NUM_THREADS=1
 ARG BUILD_JOBS=2
 ENV CMAKE_BUILD_PARALLEL_LEVEL=${BUILD_JOBS} MAKEFLAGS=-j${BUILD_JOBS}
 COPY nav2/current/benchmarks.patch /tmp/benchmarks.patch
+COPY nav2/current/fleet_periodic.cpp /tmp/fleet_periodic.cpp
 RUN git -C src/navigation2 apply /tmp/benchmarks.patch \
+    && cp /tmp/fleet_periodic.cpp src/navigation2/nav2_mppi_controller/fleet_benchmark/ \
+    && sed -i '/^  fleet_cost_equivalence$/a\  fleet_periodic' src/navigation2/nav2_mppi_controller/fleet_benchmark/CMakeLists.txt \
     && source /opt/ros/rolling/setup.bash \
     && colcon build --executor sequential --packages-up-to nav2_mppi_controller \
         --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
@@ -45,5 +48,6 @@ RUN git -C src/navigation2 apply /tmp/footprint.patch \
         --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
         -DENABLE_OPENMP=ON -DFLEET_MPPI_BENCHMARKS=ON
 COPY tools/report_costcritic.py /ws/report_costcritic.py
+COPY tools/report_fleet_periodic.py /ws/report_fleet_periodic.py
 
 FROM workspace

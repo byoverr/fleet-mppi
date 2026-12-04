@@ -19,6 +19,8 @@
 
 [Повтор на AMD Ryzen 7 9800X3D и сравнение с M4](../runs/20261204T081152Z-x86_64-hAwG3D/)
 
+[Полный цикл MPPI и дедлайны флота на Ubuntu x86-64](FLEET_BENCHMARK.md)
+
 Для пересчёта таблицы запустите в корне Fleet MPPI `uv run --no-project python tools/report_costcritic.py`. Чтобы обработать свой прогон, передайте путь к каталогу с двумя одноимёнными JSON-файлами. Для перестроения графика из опубликованных данных выполните `uv run --project mpp --frozen python tools/plot_costcritic.py`.
 
 ## Запуск на Ubuntu x86-64 в Docker

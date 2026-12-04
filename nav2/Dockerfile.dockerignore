@@ -3,5 +3,7 @@
 !nav2/current/
 !nav2/current/benchmarks.patch
 !nav2/current/footprint.patch
+!nav2/current/fleet_periodic.cpp
 !tools/
 !tools/report_costcritic.py
+!tools/report_fleet_periodic.py
