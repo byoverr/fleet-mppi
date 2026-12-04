@@ -1,0 +1,310 @@
+Started UTC: 2026-12-04T08:11:53Z
+Fleet MPPI: 49e160e1202661637dc2fdb8c23167f320b11c2d
+Nav2: bdb75f435ecb79d92266060801ba6d95e23447db
+Build jobs: 2
+Kernel: Linux 7.0.0-43-generic
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 9800X3D 8-Core Processor
+CPU family:                              26
+Model:                                   68
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                0
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      99%
+CPU max MHz:                             5271.6221
+CPU min MHz:                             603.3790
+BogoMIPS:                                9381.75
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze
+Virtualization:                          AMD-V
+L1d cache:                               384 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                96 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; IBPB on VMEXIT only
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB on VMEXIT
+Docker engine: 29.6.1
+Upstream image: sha256:b03ead8d2947c8a0e01ce3de703c554dabd16e53f71f2ca820ff27b21489ace9
+Patched image: sha256:053a6d071ebba77f9f5220029bbfe55a0aecf65eb37a82aaee4e24d755f4c05c
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+libbenchmark-dev:amd64	1.9.1-1build1
+ros-rolling-action-msgs	2.5.2-1resolute.20261201.080846
+ros-rolling-ament-cmake	2.9.3-1resolute.20261022.180708
+ros-rolling-ament-cmake-auto	2.9.3-1resolute.20261023.000858
+ros-rolling-ament-cmake-copyright	0.21.4-1resolute.20261022.214440
+ros-rolling-ament-cmake-core	2.9.3-1resolute.20261022.140244
+ros-rolling-ament-cmake-cppcheck	0.21.4-1resolute.20261022.181523
+ros-rolling-ament-cmake-cpplint	0.21.4-1resolute.20261022.180811
+ros-rolling-ament-cmake-export-definitions	2.9.3-1resolute.20261022.154459
+ros-rolling-ament-cmake-export-dependencies	2.9.3-1resolute.20261022.154557
+ros-rolling-ament-cmake-export-include-directories	2.9.3-1resolute.20261022.154612
+ros-rolling-ament-cmake-export-libraries	2.9.3-1resolute.20261022.154615
+ros-rolling-ament-cmake-export-link-flags	2.9.3-1resolute.20261022.154714
+ros-rolling-ament-cmake-export-targets	2.9.3-1resolute.20261022.174638
+ros-rolling-ament-cmake-flake8	0.21.4-1resolute.20261022.180230
+ros-rolling-ament-cmake-gen-version-h	2.9.3-1resolute.20261022.154651
+ros-rolling-ament-cmake-gmock	2.9.3-1resolute.20261022.232443
+ros-rolling-ament-cmake-google-benchmark	2.9.3-1resolute.20261022.180631
+ros-rolling-ament-cmake-gtest	2.9.3-1resolute.20261022.203022
+ros-rolling-ament-cmake-include-directories	2.9.3-1resolute.20261022.154709
+ros-rolling-ament-cmake-libraries	2.9.3-1resolute.20261022.154241
+ros-rolling-ament-cmake-lint-cmake	0.21.4-1resolute.20261022.180937
+ros-rolling-ament-cmake-mypy	0.21.4-1resolute.20261022.181028
+ros-rolling-ament-cmake-pep257	0.21.4-1resolute.20261022.180249
+ros-rolling-ament-cmake-pytest	2.9.3-1resolute.20261022.181339
+ros-rolling-ament-cmake-python	2.9.3-1resolute.20261022.154734
+ros-rolling-ament-cmake-ros	0.16.1-1resolute.20261201.092325
+ros-rolling-ament-cmake-ros-core	0.16.1-1resolute.20261022.180753
+ros-rolling-ament-cmake-target-dependencies	2.9.3-1resolute.20261022.174638
+ros-rolling-ament-cmake-test	2.9.3-1resolute.20261022.174636
+ros-rolling-ament-cmake-uncrustify	0.21.4-1resolute.20261023.003056
+ros-rolling-ament-cmake-version	2.9.3-1resolute.20261022.154852
+ros-rolling-ament-cmake-xmllint	0.21.4-1resolute.20261022.180249
+ros-rolling-ament-copyright	0.21.4-1resolute.20261022.174143
+ros-rolling-ament-cppcheck	0.21.4-1resolute.20261022.154841
+ros-rolling-ament-cpplint	0.21.4-1resolute.20261022.154914
+ros-rolling-ament-flake8	0.21.4-1resolute.20261022.174145
+ros-rolling-ament-index-cpp	1.14.2-1resolute.20261022.222614
+ros-rolling-ament-index-python	1.14.2-1resolute.20261022.155100
+ros-rolling-ament-lint	0.21.4-1resolute.20261022.153833
+ros-rolling-ament-lint-auto	0.21.4-1resolute.20261022.181403
+ros-rolling-ament-lint-cmake	0.21.4-1resolute.20261022.155152
+ros-rolling-ament-lint-common	0.21.4-1resolute.20261023.004113
+ros-rolling-ament-mypy	0.21.4-1resolute.20261022.155029
+ros-rolling-ament-package	0.19.1-1resolute.20260714.151915
+ros-rolling-ament-pep257	0.21.4-1resolute.20261022.174143
+ros-rolling-ament-uncrustify	0.21.4-1resolute.20261023.000702
+ros-rolling-ament-xmllint	0.21.4-1resolute.20261022.174305
+ros-rolling-angles	1.16.1-2resolute.20261022.222555
+ros-rolling-backward-ros	1.0.8-4resolute.20261022.153830
+ros-rolling-behaviortree-cpp	4.11.1-1resolute.20261201.101445
+ros-rolling-bond	4.4.1-1resolute.20261201.083712
+ros-rolling-bondcpp	4.4.1-1resolute.20261201.095934
+ros-rolling-builtin-interfaces	2.5.2-1resolute.20261201.074852
+ros-rolling-class-loader	3.0.3-1resolute.20261103.141640
+ros-rolling-common-interfaces	5.10.3-1resolute.20261201.091244
+ros-rolling-composition-interfaces	2.5.2-1resolute.20261201.083549
+ros-rolling-console-bridge-vendor	1.10.0-1resolute.20261022.223131
+ros-rolling-cyclonedds	11.0.1-3resolute.20261022.163438
+ros-rolling-diagnostic-msgs	5.10.3-1resolute.20261201.085444
+ros-rolling-diagnostic-updater	4.5.7-1resolute.20261201.095124
+ros-rolling-draco-point-cloud-transport	7.0.0-1resolute.20261201.095724
+ros-rolling-eigen3-cmake-module	0.6.0-1resolute.20261022.192734
+ros-rolling-fastcdr	2.3.8-1resolute.20261124.134015
+ros-rolling-fastdds	3.6.3-1resolute.20261125.153535
+ros-rolling-fastrtps	
+ros-rolling-foonathan-memory-vendor	1.3.1-3resolute.20261022.160025
+ros-rolling-geographic-msgs	1.0.7-4resolute.20261201.085300
+ros-rolling-geometry-msgs	5.10.3-1resolute.20261201.084430
+ros-rolling-geometry2	0.46.5-1resolute.20261201.105320
+ros-rolling-google-benchmark-vendor	0.8.0-1resolute.20261022.160038
+ros-rolling-iceoryx-binding-c	2.0.6-1resolute.20261022.163526
+ros-rolling-iceoryx-hoofs	2.0.6-1resolute.20261022.160234
+ros-rolling-iceoryx-posh	2.0.6-1resolute.20261022.161246
+ros-rolling-iceoryx-utils	
+ros-rolling-kdl-parser	3.1.0-1resolute.20261201.101314
+ros-rolling-keyboard-handler	0.6.0-1resolute.20261022.193552
+ros-rolling-laser-geometry	3.0.2-1resolute.20261201.105317
+ros-rolling-launch	3.10.3-1resolute.20261023.205033
+ros-rolling-launch-ros	0.30.3-1resolute.20261201.094749
+ros-rolling-launch-testing	3.10.3-1resolute.20261023.213317
+ros-rolling-launch-testing-ament-cmake	3.10.3-1resolute.20261023.214012
+ros-rolling-launch-testing-ros	0.30.3-1resolute.20261201.101213
+ros-rolling-launch-xml	3.10.3-1resolute.20261023.211446
+ros-rolling-launch-yaml	3.10.3-1resolute.20261023.211439
+ros-rolling-libyaml-vendor	1.9.0-1resolute.20261022.194409
+ros-rolling-lifecycle-msgs	2.5.2-1resolute.20261201.082444
+ros-rolling-lz4-cmake-module	0.35.0-1resolute.20261022.194734
+ros-rolling-map-msgs	2.6.1-1resolute.20261201.090632
+ros-rolling-mcap-vendor	0.35.0-1resolute.20261022.204051
+ros-rolling-message-filters	8.0.5-1resolute.20261201.094635
+ros-rolling-nav-msgs	5.10.3-1resolute.20261201.085553
+ros-rolling-pluginlib	6.0.3-1resolute.20261103.141908
+ros-rolling-point-cloud-interfaces	7.0.0-1resolute.20261201.090219
+ros-rolling-point-cloud-transport	6.0.5-1resolute.20261201.095006
+ros-rolling-point-cloud-transport-plugins	7.0.0-1resolute.20261201.102106
+ros-rolling-rcl	10.6.1-1resolute.20261201.092702
+ros-rolling-rcl-action	10.6.1-1resolute.20261201.093118
+ros-rolling-rcl-interfaces	2.5.2-1resolute.20261201.082517
+ros-rolling-rcl-lifecycle	10.6.1-1resolute.20261201.093131
+ros-rolling-rcl-logging-implementation	3.5.1-1resolute.20261103.141857
+ros-rolling-rcl-logging-interface	3.5.1-1resolute.20261023.211947
+ros-rolling-rcl-logging-spdlog	3.5.1-1resolute.20261103.141641
+ros-rolling-rcl-yaml-param-parser	10.6.1-1resolute.20261130.144759
+ros-rolling-rclcpp	33.2.0-2resolute.20261201.093130
+ros-rolling-rclcpp-action	33.2.0-2resolute.20261201.094314
+ros-rolling-rclcpp-components	33.2.0-2resolute.20261201.094403
+ros-rolling-rclcpp-lifecycle	33.2.0-2resolute.20261201.094326
+ros-rolling-rclpy	11.0.4-1resolute.20261201.093806
+ros-rolling-rcpputils	2.15.4-1resolute.20261103.141344
+ros-rolling-rcutils	7.2.3-1resolute.20261023.205208
+ros-rolling-rmw	7.11.4-1resolute.20261130.144506
+ros-rolling-rmw-connextdds	
+ros-rolling-rmw-cyclonedds-cpp	4.2.3-1resolute.20261201.090938
+ros-rolling-rmw-dds-common	6.1.3-1resolute.20261201.085022
+ros-rolling-rmw-fastrtps-cpp	9.6.2-1resolute.20261201.085402
+ros-rolling-rmw-implementation	3.2.3-1resolute.20261201.091421
+ros-rolling-rmw-implementation-cmake	7.11.4-1resolute.20261130.151017
+ros-rolling-rmw-security-common	7.11.4-1resolute.20261130.144754
+ros-rolling-rmw-test-fixture	0.16.1-1resolute.20261201.071759
+ros-rolling-rmw-test-fixture-implementation	0.16.1-1resolute.20261201.091932
+ros-rolling-robot-state-publisher	3.6.3-1resolute.20261201.103707
+ros-rolling-ros-base	0.13.0-2resolute.20261201.114516
+ros-rolling-ros-core	0.13.0-2resolute.20261201.112432
+ros-rolling-ros-environment	5.0.0-1resolute.20261022.154815
+ros-rolling-ros-workspace	1.0.3-8resolute.20261022.140854
+ros-rolling-ros2action	0.42.2-1resolute.20261201.111405
+ros-rolling-ros2bag	0.35.0-1resolute.20261201.114247
+ros-rolling-ros2cli	0.42.2-1resolute.20261201.102446
+ros-rolling-ros2cli-common-extensions	0.6.1-1resolute.20261201.112242
+ros-rolling-ros2component	0.42.2-1resolute.20261201.111615
+ros-rolling-ros2doctor	0.42.2-1resolute.20261201.111636
+ros-rolling-ros2interface	0.42.2-1resolute.20261201.111441
+ros-rolling-ros2launch	0.30.3-1resolute.20261201.111624
+ros-rolling-ros2lifecycle	0.42.2-1resolute.20261201.112150
+ros-rolling-ros2log	0.42.2-1resolute.20261201.102811
+ros-rolling-ros2multicast	0.42.2-1resolute.20261201.111447
+ros-rolling-ros2node	0.42.2-1resolute.20261201.102647
+ros-rolling-ros2param	0.42.2-1resolute.20261201.102828
+ros-rolling-ros2pkg	0.42.2-1resolute.20261201.111456
+ros-rolling-ros2plugin	6.0.3-1resolute.20261201.111511
+ros-rolling-ros2run	0.42.2-1resolute.20261201.111633
+ros-rolling-ros2service	0.42.2-1resolute.20261201.102713
+ros-rolling-ros2topic	0.42.2-1resolute.20261201.102812
+ros-rolling-rosbag2	0.35.0-1resolute.20261201.114402
+ros-rolling-rosbag2-compression	0.35.0-1resolute.20261201.111305
+ros-rolling-rosbag2-compression-zstd	0.35.0-1resolute.20261201.112621
+ros-rolling-rosbag2-cpp	0.35.0-1resolute.20261201.102220
+ros-rolling-rosbag2-interfaces	0.35.0-1resolute.20261201.083130
+ros-rolling-rosbag2-py	0.35.0-1resolute.20261201.113401
+ros-rolling-rosbag2-storage	0.35.0-1resolute.20261201.101638
+ros-rolling-rosbag2-storage-default-plugins	0.35.0-1resolute.20261201.112622
+ros-rolling-rosbag2-storage-mcap	0.35.0-1resolute.20261201.111305
+ros-rolling-rosbag2-storage-sqlite3	0.35.0-1resolute.20261201.111317
+ros-rolling-rosbag2-transport	0.35.0-1resolute.20261201.112548
+ros-rolling-rosgraph-msgs	2.5.2-1resolute.20261201.083219
+ros-rolling-rosidl-adapter	5.3.2-1resolute.20261103.141559
+ros-rolling-rosidl-buffer	5.3.2-1resolute.20261103.141345
+ros-rolling-rosidl-buffer-backend	5.3.2-1resolute.20261201.071727
+ros-rolling-rosidl-buffer-backend-registry	5.3.2-1resolute.20261201.072138
+ros-rolling-rosidl-buffer-py	5.3.2-1resolute.20261103.141617
+ros-rolling-rosidl-cli	5.3.2-1resolute.20261103.141346
+ros-rolling-rosidl-cmake	5.3.2-1resolute.20261103.142733
+ros-rolling-rosidl-core-generators	0.5.0-1resolute.20261201.072651
+ros-rolling-rosidl-core-runtime	0.5.0-1resolute.20261201.073020
+ros-rolling-rosidl-default-generators	1.9.0-1resolute.20261201.082108
+ros-rolling-rosidl-default-runtime	1.9.0-1resolute.20261201.081415
+ros-rolling-rosidl-dynamic-typesupport	0.5.1-1resolute.20261103.142340
+ros-rolling-rosidl-dynamic-typesupport-fastrtps	0.6.1-1resolute.20261125.161531
+ros-rolling-rosidl-generator-c	5.3.2-1resolute.20261103.143158
+ros-rolling-rosidl-generator-cpp	5.3.2-1resolute.20261103.143452
+ros-rolling-rosidl-generator-py	0.28.1-1resolute.20261130.144820
+ros-rolling-rosidl-generator-rs	0.5.0-2resolute.20261103.144759
+ros-rolling-rosidl-generator-type-description	5.3.2-1resolute.20261103.142838
+ros-rolling-rosidl-parser	5.3.2-1resolute.20261103.141708
+ros-rolling-rosidl-pycommon	5.3.2-1resolute.20261103.142239
+ros-rolling-rosidl-runtime-c	5.3.2-1resolute.20261103.141958
+ros-rolling-rosidl-runtime-cpp	5.3.2-1resolute.20261103.142409
+ros-rolling-rosidl-runtime-py	0.16.1-1resolute.20261103.142002
+ros-rolling-rosidl-typesupport-c	3.5.1-1resolute.20261103.144035
+ros-rolling-rosidl-typesupport-cpp	3.5.1-1resolute.20261103.150001
+ros-rolling-rosidl-typesupport-fastrtps-c	3.10.2-1resolute.20261201.072406
+ros-rolling-rosidl-typesupport-fastrtps-cpp	3.10.2-1resolute.20261201.072140
+ros-rolling-rosidl-typesupport-interface	5.3.2-1resolute.20261103.141412
+ros-rolling-rosidl-typesupport-introspection-c	5.3.2-1resolute.20261103.143452
+ros-rolling-rosidl-typesupport-introspection-cpp	5.3.2-1resolute.20261103.144753
+ros-rolling-rpyutils	0.8.0-1resolute.20261022.163924
+ros-rolling-sensor-msgs	5.10.3-1resolute.20261201.085650
+ros-rolling-sensor-msgs-py	5.10.3-1resolute.20261201.091013
+ros-rolling-service-msgs	2.5.2-1resolute.20261201.075807
+ros-rolling-shape-msgs	5.10.3-1resolute.20261201.090724
+ros-rolling-smclib	4.4.1-1resolute.20261022.230424
+ros-rolling-sros2	0.17.1-1resolute.20261201.102828
+ros-rolling-sros2-cmake	0.17.1-1resolute.20261201.111659
+ros-rolling-std-msgs	5.10.3-1resolute.20261201.083211
+ros-rolling-std-srvs	5.10.3-1resolute.20261201.084957
+ros-rolling-stereo-msgs	5.10.3-1resolute.20261201.090659
+ros-rolling-test-msgs	2.5.2-1resolute.20261201.083215
+ros-rolling-tf2	0.46.5-1resolute.20261201.092651
+ros-rolling-tf2-bullet	0.46.5-1resolute.20261201.104126
+ros-rolling-tf2-eigen	0.46.5-1resolute.20261201.104109
+ros-rolling-tf2-eigen-kdl	0.46.5-1resolute.20261201.093157
+ros-rolling-tf2-geometry-msgs	0.46.5-1resolute.20261201.104125
+ros-rolling-tf2-kdl	0.46.5-1resolute.20261201.103704
+ros-rolling-tf2-msgs	0.46.5-1resolute.20261201.085719
+ros-rolling-tf2-py	0.46.5-1resolute.20261201.094656
+ros-rolling-tf2-ros	0.46.5-1resolute.20261201.102959
+ros-rolling-tf2-ros-py	0.46.5-1resolute.20261201.095341
+ros-rolling-tf2-sensor-msgs	0.46.5-1resolute.20261201.103831
+ros-rolling-tf2-tools	0.46.5-1resolute.20261201.101114
+ros-rolling-tracetools	9.0.0-1resolute.20261022.231045
+ros-rolling-trajectory-msgs	5.10.3-1resolute.20261201.085731
+ros-rolling-type-description-interfaces	2.5.2-1resolute.20261201.080653
+ros-rolling-uncrustify-vendor	3.3.0-1resolute.20261022.231557
+ros-rolling-unique-identifier-msgs	2.9.1-1resolute.20261201.074838
+ros-rolling-urdf	2.14.1-1resolute.20261201.093658
+ros-rolling-urdf-parser-plugin	2.14.1-1resolute.20261201.093246
+ros-rolling-urdfdom	6.0.2-1resolute.20261023.000423
+ros-rolling-urdfdom-headers	3.0.1-1resolute.20261022.164609
+ros-rolling-visualization-msgs	5.10.3-1resolute.20261201.090223
+ros-rolling-xacro	2.1.1-2resolute.20261022.231540
+ros-rolling-yaml-cpp-vendor	9.3.0-1resolute.20261022.231559
+ros-rolling-zlib-point-cloud-transport	7.0.0-1resolute.20261201.101201
+ros-rolling-zstd-cmake-module	0.35.0-1resolute.20261022.202957
+ros-rolling-zstd-point-cloud-transport	7.0.0-1resolute.20261201.101213

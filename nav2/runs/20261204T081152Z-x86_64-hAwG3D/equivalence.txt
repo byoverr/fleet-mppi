@@ -1,0 +1,147 @@
+[WARN] [1796372529.446784276] [rmw_cyclonedds_cpp]: system rmem_max (4194304) is lower than the recommended minimum of 8388608. Increase it: sudo sysctl -w net.core.rmem_max=8388608
+[INFO] [1796372529.453564156] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372529.453864284] [costmap]: Creating Costmap
+[INFO] [1796372529.453884703] [costmap]: Configuring
+[INFO] [1796372529.456292742] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372529.458622650] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372529.468766389] [eq_1]: 
+	eq_1 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372529.468833228] [eq_1]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372529.472707831] [eq_2]: 
+	eq_2 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372529.472748289] [eq_2]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372529.572967484] [eq_1]: OpenMP: Using configured num_threads: 1
+[INFO] [1796372540.277982103] [eq_2]: Destroying
+[WARN] [1796372540.278032079] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372540.288273933] [eq_1]: Destroying
+[WARN] [1796372540.288279644] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372540.301330348] [costmap]: Destroying
+[WARN] [1796372540.301336841] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372540.310403422] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372540.310632323] [costmap]: Creating Costmap
+[INFO] [1796372540.310649265] [costmap]: Configuring
+[INFO] [1796372540.312412762] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372540.312526361] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372540.320000875] [eq_4]: 
+	eq_4 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372540.320052244] [eq_4]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372540.323842424] [eq_5]: 
+	eq_5 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372540.323882702] [eq_5]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372548.017161104] [eq_5]: Destroying
+[WARN] [1796372548.017205188] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372548.029471459] [eq_4]: Destroying
+[WARN] [1796372548.029476869] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372548.044416087] [costmap]: Destroying
+[WARN] [1796372548.044421387] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372548.052358701] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372548.052576691] [costmap]: Creating Costmap
+[INFO] [1796372548.052593102] [costmap]: Configuring
+[INFO] [1796372548.054327162] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372548.054437093] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372548.061946313] [eq_7]: 
+	eq_7 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372548.061993975] [eq_7]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372548.065787510] [eq_8]: 
+	eq_8 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372548.065825934] [eq_8]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372555.197851379] [eq_8]: Destroying
+[WARN] [1796372555.197893069] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372555.209105358] [eq_7]: Destroying
+[WARN] [1796372555.209110688] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372555.225105034] [costmap]: Destroying
+[WARN] [1796372555.225110875] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372555.235206483] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372555.235423742] [costmap]: Creating Costmap
+[INFO] [1796372555.235439743] [costmap]: Configuring
+[INFO] [1796372555.237215652] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372555.237340412] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372555.244865070] [eq_10]: 
+	eq_10 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372555.244912191] [eq_10]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372555.248729591] [eq_11]: 
+	eq_11 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372555.248766923] [eq_11]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372615.248320818] [eq_11]: Destroying
+[WARN] [1796372615.248366386] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372615.259530303] [eq_10]: Destroying
+[WARN] [1796372615.259535513] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372615.276611965] [costmap]: Destroying
+[WARN] [1796372615.276621494] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372615.286808802] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372615.287023706] [costmap]: Creating Costmap
+[INFO] [1796372615.287039526] [costmap]: Configuring
+[INFO] [1796372615.288774013] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372615.288890928] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372615.296401277] [eq_13]: 
+	eq_13 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372615.296448658] [eq_13]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372615.300287383] [eq_14]: 
+	eq_14 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372615.300324194] [eq_14]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372625.919610529] [eq_14]: Destroying
+[WARN] [1796372625.919652640] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372625.929744994] [eq_13]: Destroying
+[WARN] [1796372625.929750214] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372625.944750950] [costmap]: Destroying
+[WARN] [1796372625.944757412] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372625.952758182] [costmap]: 
+	costmap lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372625.952979328] [costmap]: Creating Costmap
+[INFO] [1796372625.952995318] [costmap]: Configuring
+[INFO] [1796372625.954738291] [costmap]: Using plugin "inflation_layer"
+[INFO] [1796372625.954853423] [costmap]: Initialized plugin "inflation_layer"
+[INFO] [1796372625.962370132] [eq_16]: 
+	eq_16 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372625.962418214] [eq_16]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372625.966251959] [eq_17]: 
+	eq_17 lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796372625.966289131] [eq_17]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796372633.473539033] [eq_17]: Destroying
+[WARN] [1796372633.473576205] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372633.486884272] [eq_16]: Destroying
+[WARN] [1796372633.486889772] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+[INFO] [1796372633.503974163] [costmap]: Destroying
+[WARN] [1796372633.503980205] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(1) in destructor
+trajectories checked 360000, colliding 153110, all-colliding batches 220, cost mismatches 0, fail_flag mismatches 0, trajectory flag mismatches 0
