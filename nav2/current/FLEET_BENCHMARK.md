@@ -4,7 +4,7 @@
 
 ## Запуск с временным клоном
 
-Нужны Git, Docker Engine и Buildx. Выполните блок в Ubuntu. Архив появится в домашней папке. Для другого места задайте `FLEET_OUTPUT_DIR`. При ограниченной памяти можно задать `BUILD_JOBS=1`.
+Нужны Git, Docker Engine и Buildx. Проверьте свободное место на разделе Docker перед сборкой с нуля. Выполните блок в Ubuntu. Архив появится в домашней папке. Для другого места задайте `FLEET_OUTPUT_DIR`. При ограниченной памяти можно задать `BUILD_JOBS=1`.
 
 ```bash
 (
@@ -13,6 +13,7 @@
     trap 'rm -rf -- "$checkout"' EXIT
     git clone --single-branch --branch codex/full-mppi-x86 \
       https://github.com/byoverr/fleet-mppi.git "$checkout/repo"
+    bash "$checkout/repo/tools/cleanup_previous_ryzen.sh"
     bash "$checkout/repo/tools/run_fleet_x86.sh"
 )
 ```

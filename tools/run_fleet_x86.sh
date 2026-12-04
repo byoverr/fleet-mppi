@@ -24,6 +24,10 @@ fi
 if ! docker info >/dev/null 2>&1; then
     docker_cmd=(sudo docker)
 fi
+cleanup_cmd=("${docker_cmd[@]}")
+if command -v timeout >/dev/null; then
+    cleanup_cmd=(timeout -k 5s 30s "${docker_cmd[@]}")
+fi
 engine=$("${docker_cmd[@]}" info --format '{{.OSType}}/{{.Architecture}}')
 if [[ ! $engine =~ ^linux/($engine_arch)$ ]]; then
     echo "Unexpected Docker engine for $platform: $engine" >&2
@@ -58,23 +62,23 @@ nav2_revision=$(<nav2/current/upstream.sha)
 clean_docker() {
     local failed=0
     local tag
-    "${docker_cmd[@]}" info --format '{{.ServerVersion}}' || return 1
-    if [[ $("${docker_cmd[@]}" container inspect --format '{{index .Config.Labels "org.fleet-mppi.run"}}' \
+    "${cleanup_cmd[@]}" info --format '{{.ServerVersion}}' || return 1
+    if [[ $("${cleanup_cmd[@]}" container inspect --format '{{index .Config.Labels "org.fleet-mppi.run"}}' \
         "$runtime" 2>/dev/null) == "$id" ]]; then
-        "${docker_cmd[@]}" container rm -f "$runtime" || failed=1
+        "${cleanup_cmd[@]}" container rm -f "$runtime" || failed=1
     fi
     for tag in "$patched_image" "$upstream_image"; do
-        if [[ $("${docker_cmd[@]}" image inspect --format '{{index .Config.Labels "org.fleet-mppi.run"}}' \
+        if [[ $("${cleanup_cmd[@]}" image inspect --format '{{index .Config.Labels "org.fleet-mppi.run"}}' \
             "$tag" 2>/dev/null) == "$id" ]]; then
-            "${docker_cmd[@]}" image rm --no-prune "$tag" || failed=1
+            "${cleanup_cmd[@]}" image rm --no-prune "$tag" || failed=1
         fi
     done
     if (( builder_created )); then
-        "${docker_cmd[@]}" buildx rm --force "$builder" || failed=1
+        "${cleanup_cmd[@]}" buildx rm --force "$builder" || failed=1
     fi
     if [[ -n $buildkit_owned_id ]] &&
-        [[ $("${docker_cmd[@]}" image inspect --format '{{.Id}}' "$buildkit_image" 2>/dev/null) == "$buildkit_owned_id" ]]; then
-        "${docker_cmd[@]}" image rm --no-prune "$buildkit_image" || failed=1
+        [[ $("${cleanup_cmd[@]}" image inspect --format '{{.Id}}' "$buildkit_image" 2>/dev/null) == "$buildkit_owned_id" ]]; then
+        "${cleanup_cmd[@]}" image rm --no-prune "$buildkit_image" || failed=1
     fi
     return "$failed"
 }
