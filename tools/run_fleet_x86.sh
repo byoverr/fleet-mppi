@@ -85,6 +85,8 @@ clean_docker() {
 
 remove_run_files() {
     # Delete the expected files from this mktemp directory only.
+    [[ $id == fleet-mppi-* && $results == "$tmp_root/$id" &&
+        ! -L $results && ! -L $results/commands ]] || return 1
     rm -f -- "$results/"{build.log,cleanup.log,environment.txt,status.txt,plan.csv,fleet.log} \
         "$results/"{upstream.json,paired.json,upstream.log,paired.log,equivalence.txt,costcritic.md,summary.md} \
         "$results"/commands/*.csv || return 1
