@@ -1,0 +1,12 @@
+Linux 7.0.0-43-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+Architecture:                            x86_64
+CPU(s):                                  16
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 9800X3D 8-Core Processor
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0

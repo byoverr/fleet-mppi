@@ -5,3 +5,4 @@ __pycache__/
 .DS_Store
 literature_txt/
 nav2/runs/*/*.log
+nav2/runs/*/commands/

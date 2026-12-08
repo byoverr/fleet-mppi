@@ -1,0 +1,5 @@
+Darwin 25.3.0 arm64
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
