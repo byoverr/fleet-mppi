@@ -45,7 +45,7 @@ def mask_with_box_baseline():
                      "  std::vector<size_t> affected_words_, parent_words_;\n\n  void buildTable()"))
 
 
-def warehouse_crop(source):
+def warehouse_crop(source, tile_width=240, tile_height=160, resolution=0.125):
     with source.open("rb") as image:
         if image.readline().strip() != b"P5":
             raise ValueError("the warehouse fixture requires a binary PGM")
@@ -62,10 +62,11 @@ def warehouse_crop(source):
         pixels = image.read()
     if len(pixels) != width * height:
         raise ValueError("incorrect PGM raster length")
-    # 0.125 m destination cells, 0.03 m source pixels. Crop a central 30 × 20 m
-    # region and preserve any occupied source pixel overlapping each cell.
-    tile_width, tile_height = 240, 160
-    scale = 0.125 / 0.03
+    # Crop a central region and preserve occupied source pixels overlapping
+    # each destination cell. The pinned Nav2 map uses 0.03 m pixels.
+    scale = resolution / 0.03
+    if tile_width * scale > width or tile_height * scale > height:
+        raise ValueError("the requested crop exceeds the warehouse map")
     x0 = (width - tile_width * scale) / 2
     y0 = (height - tile_height * scale) / 2
     occupied_gray = 255 * (1 - 0.65)

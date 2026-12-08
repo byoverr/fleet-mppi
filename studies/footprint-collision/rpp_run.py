@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from run import HERE, NAV2, mask_with_box_baseline
+from run import HERE, NAV2, mask_with_box_baseline, warehouse_crop
 
 
 def instrument(source):
@@ -51,7 +51,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nav2", type=Path, required=True)
     parser.add_argument("--rounds", type=int, default=100)
-    parser.add_argument("--updates", action="store_true", help="replay costmap updates between commands")
+    scenarios = parser.add_mutually_exclusive_group()
+    scenarios.add_argument("--updates", action="store_true", help="replay costmap updates between commands")
+    scenarios.add_argument("--rolling", action="store_true", help="roll a local window over the Nav2 warehouse")
     args = parser.parse_args()
     nav2 = args.nav2.resolve()
     revision = subprocess.check_output(["git", "-C", str(nav2), "rev-parse", "HEAD"], text=True).strip()
@@ -77,13 +79,18 @@ def main():
         checker.write_text(instrument((rpp / "src/collision_checker.cpp").read_text()))
         includes = [work, HERE, costmap / "include", rpp / "include", nav2 / "nav2_util/include",
                     nav2 / "nav2_core/include"]
-        sources = [HERE / "rpp_bench.cpp", checker, costmap / "src/footprint_collision_checker.cpp"]
+        harness = "rolling_bench.cpp" if args.rolling else "rpp_bench.cpp"
+        sources = [HERE / harness, checker, costmap / "src/footprint_collision_checker.cpp"]
         executable = work / "rpp-bench"
         cmd = [os.environ.get("CXX", "c++"), "-O3", "-DNDEBUG", "-std=c++20",
                *shlex.split(os.environ.get("CXXFLAGS", "")), *(f"-I{path}" for path in includes),
                *map(str, sources), "-o", str(executable)]
         subprocess.run(cmd, check=True)
         flags = ["updates"] if args.updates else []
+        if args.rolling:
+            crop = work / "warehouse.raw"
+            crop.write_bytes(warehouse_crop(nav2 / "nav2_bringup/maps/warehouse.pgm", 300, 500, 0.1))
+            flags.append(str(crop))
         subprocess.run([str(executable), str(args.rounds), *flags], check=True)
 
 
