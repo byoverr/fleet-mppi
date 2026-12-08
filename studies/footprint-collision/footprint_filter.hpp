@@ -9,7 +9,7 @@ namespace footprint_bench
 
 enum class FilterMode {stock, box, bitmask, circle_tree, circle_tree_all_disks,
   circle_edges, circle_edges_all_disks, edt_tree, cached_raster, bitmask_cached, bitmask_delta,
-  lazy_words};
+  lazy_words, lazy_words_cached};
 
 struct CheckStats
 {
@@ -33,7 +33,8 @@ struct FootprintFilter
     switch (mode) {
       case FilterMode::stock: break;
       case FilterMode::cached_raster: break;
-      case FilterMode::lazy_words: mask.beginLazy(map, allow_unknown); break;
+      case FilterMode::lazy_words:
+      case FilterMode::lazy_words_cached: mask.beginLazy(map, allow_unknown); break;
       case FilterMode::edt_tree: tree.prepareDistance(map, allow_unknown); break;
       case FilterMode::box:
       case FilterMode::bitmask_cached:
@@ -62,6 +63,8 @@ struct FootprintFilter
       case FilterMode::stock: return full();
       case FilterMode::cached_raster: return cached(full);
       case FilterMode::lazy_words: return mask.mayCollideLazy(pose.x, pose.y, pose.yaw) && full();
+      case FilterMode::lazy_words_cached:
+        return mask.mayCollideLazy(pose.x, pose.y, pose.yaw) && cached(full);
       case FilterMode::bitmask_cached:
         return mask.mayCollide(pose.x, pose.y, pose.yaw) && cached(full);
       case FilterMode::box: return mask.mayCollide(pose.x, pose.y, pose.yaw, true) && full();

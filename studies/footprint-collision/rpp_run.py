@@ -54,7 +54,11 @@ def main():
     scenarios = parser.add_mutually_exclusive_group()
     scenarios.add_argument("--updates", action="store_true", help="replay costmap updates between commands")
     scenarios.add_argument("--rolling", action="store_true", help="roll a local window over the Nav2 warehouse")
+    parser.add_argument("--rolling-commands", type=int, choices=(1, 5),
+                        help="commands per warehouse snapshot (default: 5)")
     args = parser.parse_args()
+    if args.rolling_commands is not None and not args.rolling:
+        parser.error("--rolling-commands requires --rolling")
     nav2 = args.nav2.resolve()
     revision = subprocess.check_output(["git", "-C", str(nav2), "rev-parse", "HEAD"], text=True).strip()
     if revision != NAV2:
@@ -90,7 +94,7 @@ def main():
         if args.rolling:
             crop = work / "warehouse.raw"
             crop.write_bytes(warehouse_crop(nav2 / "nav2_bringup/maps/warehouse.pgm", 300, 500, 0.1))
-            flags.append(str(crop))
+            flags.extend((str(crop), str(args.rolling_commands or 5)))
         subprocess.run([str(executable), str(args.rounds), *flags], check=True)
 
 

@@ -24,9 +24,10 @@ constexpr int width = 300, height = 500;
 constexpr size_t command_count = 5;
 const Footprint footprint{{2.33, 0.75}, {-1.5312, 0.75}, {-1.5312, -0.75}, {2.33, -0.75}};
 constexpr std::array modes{FilterMode::stock, FilterMode::bitmask, FilterMode::bitmask_delta,
-  FilterMode::cached_raster, FilterMode::lazy_words, FilterMode::bitmask_cached};
+  FilterMode::cached_raster, FilterMode::lazy_words, FilterMode::bitmask_cached,
+  FilterMode::lazy_words_cached};
 constexpr std::array names{"stock", "full_rebuild", "delta_with_origin_guard", "cached_raster",
-  "lazy_words", "full_rebuild_then_cached"};
+  "lazy_words", "full_rebuild_then_cached", "lazy_words_then_cached"};
 
 struct Cell
 {
@@ -147,7 +148,9 @@ double elapsed(Clock::duration time)
   return std::chrono::duration<double, std::micro>(time).count();
 }
 
-void run(const Costmap2D & source, const Route & route, int side, size_t cadence, int rounds)
+void run(
+  const Costmap2D & source, const Route & route, int side, size_t cadence, int rounds,
+  size_t commands)
 {
   const auto frames = make_frames(source, route, side, cadence);
   auto map = frames.front().map;
@@ -158,31 +161,40 @@ void run(const Costmap2D & source, const Route & route, int side, size_t cadence
   FootprintFilter filter(footprint, resolution);
   active_filter = &filter;
   using Decisions = std::array<bool, command_count>;
-  auto check = [&](const Frame & frame) {
+  auto check = [&](const Frame & frame, size_t first) {
       Decisions decisions{};
-      for (size_t i = 0; i < decisions.size(); ++i) {
-        const double angular = (static_cast<int>(i) - 2) * 0.14;
-        decisions[i] = checker.isCollisionImminent(frame.poses[i], 0.65, angular, 1.5, 6.0);
+      for (size_t i = 0; i < commands; ++i) {
+        const auto candidate = first + i;
+        const double angular = (static_cast<int>(candidate) - 2) * 0.14;
+        decisions[i] = checker.isCollisionImminent(
+          frame.poses[candidate], 0.65, angular, 1.5, 6.0);
       }
       return decisions;
     };
   std::vector<Decisions> reference;
-  for (const auto & frame : frames) {
-    map = frame.map;
-    reference.push_back(check(frame));
+  // Sample all five steering candidates across the route in the one-command run.
+  const auto first_candidate = [commands](size_t frame) {
+      return commands == 1 ? frame % command_count : size_t{0};
+    };
+  for (size_t i = 0; i < frames.size(); ++i) {
+    map = frames[i].map;
+    reference.push_back(check(frames[i], first_candidate(i)));
   }
 
   for (int round = -1; round < rounds; ++round) {
     for (size_t offset = 0; offset < modes.size(); ++offset) {
       const auto mode = (round + 1 + offset) % modes.size();
       filter.mode = modes[mode];
-      if (filter.mode == FilterMode::cached_raster || filter.mode == FilterMode::bitmask_cached) {
+      if (filter.mode == FilterMode::cached_raster || filter.mode == FilterMode::bitmask_cached ||
+        filter.mode == FilterMode::lazy_words_cached)
+      {
         filter.cache = RasterCache{};
       }
       CheckStats stats{};
       filter.stats = round < 0 ? &stats : nullptr;
       for (size_t i = 0; i < frames.size(); ++i) {
         const auto & frame = frames[i];
+        const auto first = first_candidate(i);
         map = frame.map;
         const auto start = Clock::now();
         if (filter.mode == FilterMode::bitmask_delta) {
@@ -192,7 +204,7 @@ void run(const Costmap2D & source, const Route & route, int side, size_t cadence
           filter.prepare(map, false);
         }
         const auto query_start = Clock::now();
-        const auto decisions = check(frame);
+        const auto decisions = check(frame, first);
         const auto end = Clock::now();
         if (decisions != reference[i]) {
           throw std::runtime_error(std::string(names[mode]) + " rolling replay disagrees with RPP");
@@ -200,7 +212,7 @@ void run(const Costmap2D & source, const Route & route, int side, size_t cadence
         if (round < 0) {continue;}
         std::cout << (route.yaw > 1 ? "vertical" : "horizontal") << ',' << side << ',' << cadence
                   << ',' << round << ',' << i << ',' << frame.shifted << ',' << frame.changed.size()
-                  << ',' << names[mode] << ',' << command_count << ','
+                  << ',' << names[mode] << ',' << commands << ','
                   << elapsed(query_start - start) << ',' << elapsed(end - query_start) << ','
                   << elapsed(end - start) << ',' << std::count(decisions.begin(), decisions.end(), true)
                   << '\n';
@@ -214,9 +226,15 @@ void run(const Costmap2D & source, const Route & route, int side, size_t cadence
 
 int main(int argc, char ** argv)
 {
-  if (argc != 3) {throw std::invalid_argument("expected rounds and the warehouse raster");}
+  if (argc != 4) {
+    throw std::invalid_argument("expected rounds, the warehouse raster and the command count");
+  }
   const int rounds = std::stoi(argv[1]);
   if (rounds < 0) {throw std::invalid_argument("rounds must be nonnegative");}
+  const auto commands = static_cast<size_t>(std::stoi(argv[3]));
+  if (commands != 1 && commands != command_count) {
+    throw std::invalid_argument("command count must be one or five");
+  }
   auto map = warehouse(argv[2]);
   std::cout << std::fixed << std::setprecision(3)
             << "route,map_side,origin_cadence,round,frame,shifted,changed_cells,mode,commands,"
@@ -224,7 +242,7 @@ int main(int argc, char ** argv)
   for (bool vertical : {false, true}) {
     const auto route = find_route(map, vertical);
     for (const int side : {80, 160}) {
-      for (const size_t cadence : {1, 8}) {run(map, route, side, cadence, rounds);}
+      for (const size_t cadence : {1, 8}) {run(map, route, side, cadence, rounds, commands);}
     }
   }
 }
