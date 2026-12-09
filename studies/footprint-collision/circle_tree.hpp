@@ -71,6 +71,13 @@ public:
     return !rootInBounds(transform) || intersectsDistance(0, transform);
   }
 
+  bool mayCollideDisk(Pose pose) const
+  {
+    if (nodes_.empty()) {return true;}
+    const auto transform = transformFor(pose);
+    return !rootInBounds(transform) || intersects<true>(0, transform, false);
+  }
+
   template<bool CheckEveryCircle = false>
   bool mayCollide(Pose pose) const
   {

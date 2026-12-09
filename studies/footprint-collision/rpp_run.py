@@ -50,6 +50,7 @@ def instrument(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nav2", type=Path, required=True)
+    parser.add_argument("--nav2-revision", default=NAV2, help="expected full checkout commit")
     parser.add_argument("--rounds", type=int, default=100)
     scenarios = parser.add_mutually_exclusive_group()
     scenarios.add_argument("--updates", action="store_true", help="replay costmap updates between commands")
@@ -61,8 +62,8 @@ def main():
         parser.error("--rolling-commands requires --rolling")
     nav2 = args.nav2.resolve()
     revision = subprocess.check_output(["git", "-C", str(nav2), "rev-parse", "HEAD"], text=True).strip()
-    if revision != NAV2:
-        raise ValueError(f"expected Nav2 {NAV2}, got {revision}")
+    if revision != args.nav2_revision:
+        raise ValueError(f"expected Nav2 {args.nav2_revision}, got {revision}")
     with TemporaryDirectory(prefix="nav2-rpp-bench-") as temp:
         work = Path(temp)
         for path in (

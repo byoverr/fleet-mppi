@@ -9,7 +9,7 @@ namespace footprint_bench
 
 enum class FilterMode {stock, box, bitmask, circle_tree, circle_tree_all_disks,
   circle_edges, circle_edges_all_disks, edt_tree, cached_raster, bitmask_cached, bitmask_delta,
-  lazy_words, lazy_words_cached};
+  lazy_words, lazy_words_cached, disk_bound};
 
 struct CheckStats
 {
@@ -41,6 +41,7 @@ struct FootprintFilter
       case FilterMode::bitmask_delta:
       case FilterMode::bitmask: mask.buildPlane(map, allow_unknown); break;
       case FilterMode::circle_tree:
+      case FilterMode::disk_bound:
       case FilterMode::circle_edges:
       case FilterMode::circle_edges_all_disks:
       case FilterMode::circle_tree_all_disks: tree.prepare(map, allow_unknown); break;
@@ -71,6 +72,7 @@ struct FootprintFilter
       case FilterMode::bitmask_delta:
       case FilterMode::bitmask: return mask.mayCollide(pose.x, pose.y, pose.yaw) && full();
       case FilterMode::circle_tree: return tree.mayCollide(pose) && full();
+      case FilterMode::disk_bound: return tree.mayCollideDisk(pose) && full();
       case FilterMode::edt_tree: return tree.mayCollideDistance(pose) && full();
       case FilterMode::circle_tree_all_disks: return tree.mayCollide<true>(pose) && full();
       case FilterMode::circle_edges: return tree.checkEdges(pose, full, edge);

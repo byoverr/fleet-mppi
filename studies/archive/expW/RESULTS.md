@@ -2,7 +2,7 @@
 
 Вопрос: что происходит со складским роботом, если навигатор и локальный планировщик (MPPI или DWA, 10 Гц) работают на сервере, а Wi-Fi даёт задержку, потери пакетов и обрывы связи? Какие дешёвые стратегии на стороне робота сохраняют безопасность и скорость?
 
-Всего 2754 эпизода в MuJoCo: TurtleBot3 Burger, лидар, сценарии `bypass`, `blocked` и `open`, скорости `v_max = 0.22` и `0.6` м/с (`MPP_MAX_V`). Исходники `mpp` не менялись. Весь код лежит в `expW/`.
+Всего 2754 эпизода в MuJoCo: TurtleBot3 Burger, лидар, сценарии `bypass`, `blocked` и `open`, скорости `v_max = 0.22` и `0.6` м/с (`MPP_MAX_V`). Исходники `mpp` не менялись. Весь код лежит в `studies/archive/expW/`.
 
 ## Модель
 
@@ -125,17 +125,17 @@
 ## Как воспроизвести
 
 ```sh
-cd ~/study/fleet-mppi/expW
+cd ~/study/fleet-mppi/studies/archive/expW
 ./run_all.sh            # baseline, main (MPPI S0-S4), dwa (DWA S0-S3) и fbmppi (S4 с MPPI K=16) для v = 0.22 и 0.6; 3 процесса; около 75 минут
 # или по частям, например:
-MPP_MAX_V=0.6 uv run --project ../mpp python run_grid.py main res_main_v06.jsonl 3
+MPP_MAX_V=0.6 uv run --project ../../../mpp python run_grid.py main res_main_v06.jsonl 3
 python3 analyze.py > tables.md   # все таблицы ниже, плюс проверка d = 0 против run_episode
 ```
 
 Один эпизод:
 
 ```sh
-MPP_MAX_V=0.6 uv run --project ../mpp python -c "from mpp.runner import EpisodeConfig; from netsim import *; print(run_net_episode(EpisodeConfig(scenario='bypass', local_planner='mppi', seed=1), NetConfig(strategy='S3', link=LinkConfig(delay=0.3))))"
+MPP_MAX_V=0.6 uv run --project ../../../mpp python -c "from mpp.runner import EpisodeConfig; from netsim import *; print(run_net_episode(EpisodeConfig(scenario='bypass', local_planner='mppi', seed=1), NetConfig(strategy='S3', link=LinkConfig(delay=0.3))))"
 ```
 
 Файлы:

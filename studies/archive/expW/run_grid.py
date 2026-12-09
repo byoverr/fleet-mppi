@@ -1,7 +1,7 @@
 """Grid of networked episodes. Speed comes from MPP_MAX_V in the environment (whole process).
 
 Usage (from expW):
-  MPP_MAX_V=0.22 uv run --project ../mpp python run_grid.py main out_v022.jsonl [workers=3]
+  MPP_MAX_V=0.22 uv run --project ../../../mpp python run_grid.py main out_v022.jsonl [workers=3]
   grids: main (MPPI, all strategies), dwa (DWA, S0-S2), fbmppi (S4 with onboard MPPI K=16),
          baseline (plain run_episode)
 Results are appended as JSON lines; finished jobs are skipped on restart.

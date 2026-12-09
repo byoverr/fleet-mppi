@@ -1,7 +1,7 @@
 #!/bin/sh
 # Full experiment: 3 worker processes, both robot speeds. Run from expW.
 set -e
-P=../mpp
+P=../../../mpp
 for v in 0.22 0.6; do
   tag=$(echo $v | tr -d .)
   for g in baseline main dwa fbmppi; do
