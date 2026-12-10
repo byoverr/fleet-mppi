@@ -2,6 +2,8 @@
 
 Reproducible comparison for Nav2 maintainers following [issue #6910](https://github.com/ros-navigation/navigation2/issues/6910). The common test asks whether the upstream 2D perimeter raster would reject the same pose on the same costmap. Prechecks may certify a pose as clear or defer to the exact raster. This preserves the caller's collision semantics and lets us compare an inexpensive broad phase against tighter filters.
 
+The [full MPPI comparison](full-mppi/) measures the same prechecks in Nav2's optimizer and illustrates the AABB, shape mask and exact fallback.
+
 The baseline compiles the original `FootprintCollisionChecker` and `LineIterator` from [Nav2 main at 5417814](https://github.com/ros-navigation/navigation2/commit/541781492dec8552d2ef4cdc0ce3a1df209cbbae), checked out on 2026-12-09. It uses a minimal in-memory map adapter for the uninstrumented perimeter code. The static suite runs without ROS nodes. The rolling-window supplement runs the upstream RPP collision projection with the same kind of ROS adapter. See [the source audit](METHODS.md) for what each Nav2 consumer actually checks.
 
 ## Scenes

@@ -6,3 +6,4 @@ __pycache__/
 literature_txt/
 nav2/runs/*/*.log
 nav2/runs/*/commands/
+.mppi-full-run/
