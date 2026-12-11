@@ -4,6 +4,8 @@ Reproducible comparison for Nav2 maintainers following [issue #6910](https://git
 
 The [full MPPI comparison](full-mppi/) measures the same prechecks in Nav2's optimizer and illustrates the AABB, shape mask and exact fallback.
 
+The [phase-by-phase comparison](phases/) adds four variants and reports snapshot preparation, queries, and total time separately for all 18 modes.
+
 The baseline compiles the original `FootprintCollisionChecker` and `LineIterator` from [Nav2 main at 5417814](https://github.com/ros-navigation/navigation2/commit/541781492dec8552d2ef4cdc0ce3a1df209cbbae), checked out on 2026-12-09. It uses a minimal in-memory map adapter for the uninstrumented perimeter code. The static suite runs without ROS nodes. The rolling-window supplement runs the upstream RPP collision projection with the same kind of ROS adapter. See [the source audit](METHODS.md) for what each Nav2 consumer actually checks.
 
 ## Scenes
@@ -44,7 +46,7 @@ The stock result is a Boolean derived from the upstream perimeter cost. Unknown 
 
 ## Results on Apple M4
 
-Apple Clang 17, native arm64, one thread. All 13 alternatives agreed with upstream on each of **2,621,440 case/pose pairs** before timing. The arbitrary-pose suite also passed AddressSanitizer and UndefinedBehaviorSanitizer. These are native measurements on one machine.
+Original 14-mode run with Apple Clang 17, native arm64, one thread. All 13 alternatives agreed with upstream on each of **2,621,440 case/pose pairs** before timing. The arbitrary-pose suite also passed AddressSanitizer and UndefinedBehaviorSanitizer. These are native measurements on one machine.
 
 ### Representative batches
 

@@ -78,6 +78,12 @@ public:
     return !rootInBounds(transform) || intersects<true>(0, transform, false);
   }
 
+  // The caller has already checked that all footprint vertices are in bounds.
+  bool rectangleOccupied(int left, int bottom, int right, int top) const
+  {
+    return occupied(left, bottom, right, top);
+  }
+
   template<bool CheckEveryCircle = false>
   bool mayCollide(Pose pose) const
   {

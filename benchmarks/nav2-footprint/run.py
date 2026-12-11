@@ -24,9 +24,12 @@ def main():
     scenarios.add_argument("--geometry", action="store_true", help="measure cold footprint preprocessing")
     scenarios.add_argument("--lattice", choices=("synthetic", "warehouse"),
                            help="run the separate exact-lattice comparison")
+    parser.add_argument("--reuse-map", action="store_true", help="reuse one immutable map index across batches")
     args = parser.parse_args()
     if args.rounds < 0:
         parser.error("--rounds must be nonnegative")
+    if args.reuse_map and (args.geometry or args.lattice):
+        parser.error("--reuse-map applies to the arbitrary-pose benchmark")
     nav2 = args.nav2.resolve()
     expected = (HERE / "nav2-revision.txt").read_text().strip()
     revision = subprocess.check_output(["git", "-C", str(nav2), "rev-parse", "HEAD"], text=True).strip()
@@ -64,6 +67,8 @@ def main():
                         warehouse_crop(warehouse, *size, resolution)
                     )
             flags = [directory, *flags, "geometry" if args.geometry else args.scene or ""]
+            if args.reuse_map:
+                flags.append("--reuse-map")
         (work / "footprint_bitmask.hpp").write_text(mask)
         binary = work / "benchmark"
         includes = (work, SHARED, checker / "include", nav2 / "nav2_util/include")

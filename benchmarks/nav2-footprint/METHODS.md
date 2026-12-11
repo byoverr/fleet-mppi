@@ -5,7 +5,7 @@
 | Family | In the shared arbitrary-pose test |
 |---|---|
 | Exact perimeter raster | Stock `footprintCostAtPose`, the same raster with a reused transformed-vertex buffer, and a cache keyed by the exact cell endpoints in their original order. The cache reads current cell values. |
-| Axis-aligned bounds and occupancy bits | An AABB over the footprint-bin envelope, a fine geometric mask, full and on-demand map packing, and variants with an exact raster cache for fallback. |
+| Axis-aligned bounds and occupancy bits | An AABB over the footprint-bin envelope, a fine geometric mask, full and on-demand map packing, and variants with an exact raster cache or a reusable vertex buffer for fallback. The [phase-by-phase comparison](phases/) also measures the AABB of the transformed vertices against a [summed-area table](https://doi.org/10.1145/800031.808600). |
 | Disk decomposition | One covering disk, a hierarchy using internal AABBs and leaf disks, and a hierarchy testing disks at all levels. Tree variants fall back to the full raster or test only edges left undecided. The disk methods use a summed-area table; testing a disk may visit multiple rows. |
 | Distance transform | Exact squared Euclidean distance transform in the discrete map, queried with the circle tree and a conservative rounding margin. Compare with [Felzenszwalb and Huttenlocher](https://doi.org/10.4086/toc.2012.v008a019). |
 

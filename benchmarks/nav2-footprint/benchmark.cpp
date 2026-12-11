@@ -41,13 +41,18 @@ struct Method
   std::string_view name;
   FilterMode mode;
   bool reuse_buffer = false;
+  bool summed_area_box = false;
 };
 
 constexpr std::array methods{
   Method{"nav2_raster", FilterMode::stock},
   Method{"reused_vertex_buffer", FilterMode::stock, true},
   Method{"bitmask_aabb", FilterMode::box},
+  Method{"bitmask_aabb_buffer", FilterMode::box, true},
+  Method{"bitmask_aabb_cache", FilterMode::box_cached},
+  Method{"summed_area_aabb", FilterMode::circle_tree, false, true},
   Method{"bitmask_full", FilterMode::bitmask},
+  Method{"bitmask_full_buffer", FilterMode::bitmask, true},
   Method{"bitmask_lazy", FilterMode::lazy_words},
   Method{"raster_cache", FilterMode::cached_raster},
   Method{"bitmask_full_cache", FilterMode::bitmask_cached},
@@ -153,16 +158,30 @@ public:
 
   bool check(const Method & method, Pose pose)
   {
-    const auto full = [&] {return stock(pose);};
     const auto c = std::cos(pose.yaw), s = std::sin(pose.yaw);
     const auto vertex = [&](size_t i) {
         const auto & p = shape_[i];
         return geometry_msgs::msg::Point{
           pose.x + (p.x * c - p.y * s), pose.y + (p.x * s + p.y * c), 0.0};
       };
-    if (method.reuse_buffer) {
-      for (size_t i = 0; i < oriented_.size(); ++i) {oriented_[i] = vertex(i);}
-      return collision(checker_.footprintCost(oriented_), allow_unknown_);
+    const auto full = [&] {
+        if (!method.reuse_buffer) {return stock(pose);}
+        for (size_t i = 0; i < oriented_.size(); ++i) {oriented_[i] = vertex(i);}
+        return collision(checker_.footprintCost(oriented_), allow_unknown_);
+      };
+    if (method.summed_area_box) {
+      auto left = map_.getSizeInCellsX(), bottom = map_.getSizeInCellsY();
+      unsigned int right = 0, top = 0;
+      for (size_t i = 0; i < shape_.size(); ++i) {
+        const auto p = vertex(i);
+        unsigned int x, y;
+        if (!map_.worldToMap(p.x, p.y, x, y)) {return full();}
+        left = std::min(left, x);
+        bottom = std::min(bottom, y);
+        right = std::max(right, x);
+        top = std::max(top, y);
+      }
+      return filter.tree.rectangleOccupied(left, bottom, right, top) && full();
     }
     const auto edge = [&](size_t i) {
         // Match the endpoints and traversal direction of Nav2's closing edge.
@@ -226,7 +245,7 @@ void geometry_timings(int rounds)
 
 void run(
   Costmap2D & map, std::string_view scene, const Robot & robot, bool allow_unknown,
-  const std::vector<Pose> & poses, int rounds)
+  const std::vector<Pose> & poses, int rounds, bool reuse_map)
 {
   Comparison checker(map, robot.contour, allow_unknown);
   std::vector<unsigned char> expected;
@@ -268,7 +287,7 @@ void run(
         auto & candidate = candidates[m];
         const auto & method = methods[m];
         const auto start = Clock::now();
-        candidate.prepare(method);
+        if (!reuse_map) {candidate.prepare(method);}
         const auto query_start = Clock::now();
         std::ptrdiff_t blocked = 0;
         for (size_t j = offset; j < offset + size; ++j) {
@@ -289,7 +308,10 @@ void run(
 
 int main(int argc, char ** argv)
 {
-  if (argc != 4) {throw std::invalid_argument("expected fixtures, rounds and scene filter");}
+  if (argc < 4 || argc > 5 || (argc == 5 && std::string_view(argv[4]) != "--reuse-map")) {
+    throw std::invalid_argument("expected fixtures, rounds, scene filter and optional --reuse-map");
+  }
+  const bool reuse_map = argc == 5;
   const int rounds = std::stoi(argv[2]);
   const std::string_view selected = argv[3];
   std::cout << std::fixed << std::setprecision(3);
@@ -310,8 +332,8 @@ int main(int argc, char ** argv)
       auto map = make_map(scene, resolution, argv[1]);
       const auto poses = make_poses(resolution);
       for (const auto & robot : robots) {
-        run(map, scene, robot, false, poses, rounds);
-        if (scene == "mixed_costs") {run(map, scene, robot, true, poses, rounds);}
+        run(map, scene, robot, false, poses, rounds, reuse_map);
+        if (scene == "mixed_costs") {run(map, scene, robot, true, poses, rounds, reuse_map);}
       }
     }
   }
