@@ -14,9 +14,11 @@
 
 // Run complete Nav2 MPPI optimizer calls in a periodic, in-process fleet.
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <fstream>
 #include <iomanip>
 #include <memory>
@@ -44,12 +46,48 @@ namespace
 constexpr double kRobotX = 12.0, kRobotY = 15.0;
 constexpr double kRes = 0.1, kInflation = 5.0, kWall = 1.7, kCorridor = 3.0;
 constexpr const char * kFootprint = "[ [2.230, 0.65], [-1.4312, 0.65], [-1.4312, -0.65], [2.230, -0.65] ]";
-std::shared_ptr<nav2_costmap_2d::Costmap2DROS> makeCostmapRos(int index)
+
+struct Warehouse
+{
+  struct Route {double x{}, y{}; int axis{};};
+  std::array<Route, 2> routes;
+  std::vector<unsigned char> raster;
+};
+
+const Warehouse & warehouse()
+{
+  static const Warehouse fixture = [] {
+      Warehouse result;
+      const auto * directory = std::getenv("FLEET_WAREHOUSE_DIR");
+      if (!directory) {return result;}
+      const std::string base(directory);
+      std::ifstream raster(base + "/warehouse.raw", std::ios::binary);
+      result.raster.resize(300 * 500);
+      if (!raster.read(reinterpret_cast<char *>(result.raster.data()), result.raster.size()) ||
+        raster.peek() != std::char_traits<char>::eof())
+      {
+        throw std::runtime_error("invalid warehouse raster");
+      }
+      std::ifstream routes(base + "/warehouse-routes.txt");
+      for (auto & route : result.routes) {
+        int clearance;
+        if (!(routes >> route.x >> route.y >> route.axis >> clearance) ||
+          (route.axis != 0 && route.axis != 1))
+        {
+          throw std::runtime_error("invalid warehouse route");
+        }
+      }
+      return result;
+    }();
+  return fixture;
+}
+
+std::shared_ptr<nav2_costmap_2d::Costmap2DROS> makeCostmapRos(int index, bool use_warehouse)
 {
   rclcpp::NodeOptions options;
   options.arguments({"--ros-args", "-r", "__node:=costmap_" + std::to_string(index)});
   options.parameter_overrides({
-    {"width", 30}, {"height", 30}, {"resolution", kRes},
+    {"width", 30}, {"height", use_warehouse ? 50 : 30}, {"resolution", kRes},
     {"footprint", kFootprint},
     {"footprint_padding", 0.1},
     {"plugins", std::vector<std::string>{"inflation_layer"}},
@@ -115,14 +153,29 @@ struct Robot
   geometry_msgs::msg::PoseStamped pose;
   nav_msgs::msg::Path path;
   bool at_wall{false};
+  bool use_warehouse{false};
 };
 
 Robot makeRobot(int index, bool at_wall, int batch, bool mask)
 {
   Robot robot;
   robot.at_wall = at_wall;
-  robot.costmap = makeCostmapRos(index);
-  fillScene(robot.costmap, at_wall ? 1 : 0);
+  const auto & fixture = warehouse();
+  robot.use_warehouse = !fixture.raster.empty();
+  robot.costmap = makeCostmapRos(index, robot.use_warehouse);
+  if (robot.use_warehouse) {
+    auto * map = robot.costmap->getCostmap();
+    const auto width = map->getSizeInCellsX(), height = map->getSizeInCellsY();
+    if (fixture.raster.size() != static_cast<size_t>(width) * height) {
+      throw std::runtime_error("warehouse raster and costmap sizes differ");
+    }
+    std::copy(fixture.raster.begin(), fixture.raster.end(), map->getCharMap());
+    auto inflation = nav2_costmap_2d::InflationLayerInterface::getInflationLayer(
+      robot.costmap, "inflation_layer");
+    inflation->updateCosts(*map, 0, 0, width, height);
+  } else {
+    fillScene(robot.costmap, at_wall ? 1 : 0);
+  }
   const std::vector<std::string> critics{
     "ConstraintCritic", "CostCritic", "GoalCritic", "GoalAngleCritic", "PathAlignCritic",
     "PathFollowCritic", "PathAngleCritic", "PreferForwardCritic"};
@@ -147,9 +200,18 @@ Robot makeRobot(int index, bool at_wall, int batch, bool mask)
   robot.parameters = std::make_unique<mppi::ParametersHandler>(robot.node, handler_name);
   robot.tf = nav2::create_transform_buffer(robot.node);
   robot.optimizer = getDummyOptimizer(robot.node, robot.costmap, robot.tf, robot.parameters.get());
-  TestPose start{kRobotX, kRobotY};
+  const auto route = robot.use_warehouse ?
+    fixture.routes[at_wall ? 1 : 0] : Warehouse::Route{kRobotX, kRobotY, 0};
+  TestPose start{route.x, route.y};
   robot.pose = getDummyPointStamped(robot.node, start);
-  robot.path = getIncrementalDummyPath(robot.node, TestPathSettings{start, 120u, 0.1, 0.0});
+  robot.path = getIncrementalDummyPath(robot.node,
+    TestPathSettings{start, robot.use_warehouse ? 80u : 120u,
+      route.axis == 0 ? 0.1 : 0.0, route.axis == 1 ? 0.1 : 0.0});
+  if (route.axis == 1) {
+    robot.pose.pose.orientation.z = std::sqrt(0.5);
+    robot.pose.pose.orientation.w = std::sqrt(0.5);
+    for (auto & pose : robot.path.poses) {pose.pose.orientation = robot.pose.pose.orientation;}
+  }
   return robot;
 }
 
@@ -157,7 +219,9 @@ Command compute(Robot & robot, int tick)
 {
   // Exercise an updated local map by toggling one distant obstacle before each call.
   auto * map = robot.costmap->getCostmap();
-  map->setCost(1, 1, tick % 2 ? nav2_costmap_2d::LETHAL_OBSTACLE : nav2_costmap_2d::FREE_SPACE);
+  if (!robot.use_warehouse) {
+    map->setCost(1, 1, tick % 2 ? nav2_costmap_2d::LETHAL_OBSTACLE : nav2_costmap_2d::FREE_SPACE);
+  }
   geometry_msgs::msg::Twist velocity;
   velocity.linear.x = 1.0;
   auto [command, trajectory] = robot.optimizer->evalControl(

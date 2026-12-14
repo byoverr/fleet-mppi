@@ -1,0 +1,23 @@
+Linux 6.12.54-linuxkit aarch64
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Revision: 541781492dec8552d2ef4cdc0ce3a1df209cbbae
+Routes (x, y, positive axis, clearance cells)
+27.15 39.05 1 27
+2.25 21.95 0 10
+	libmppi_controller.so => /bench/upstream-mppi/lib/libmppi_controller.so (0x0000ffffab250000)
+
+Stock libraries loaded (loader audit):
+/bench/upstream-mppi/lib/libmppi_controller.so
+/bench/upstream-mppi/lib/libmppi_critics.so

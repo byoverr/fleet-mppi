@@ -25,7 +25,7 @@ load_ros() {
 
 build() {
     cd /bench
-    colcon build --executor sequential "$@" \
+    colcon build --base-paths /bench/src --executor sequential "$@" \
         --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF \
         -DENABLE_OPENMP=ON -DFLEET_MPPI_BENCHMARKS=ON
 }

@@ -29,3 +29,5 @@ CostCritic CPU time is the median for one call with 2,000 trajectories along a w
 Each accelerated mode matched the reference on **360,000 trajectories**, including bit-identical costs and identical collision and failure flags. [Equivalence log](results/equivalence.txt) · [Full result table](results/summary.md) · [Per-command data](results/commands.tar.gz) · [Test environment](results/environment.txt)
 
 [Reproduce](REPRODUCE.md) · [2D pose benchmark and method inventory](../README.md)
+
+Follow-up tests cover [direct raster call counts inside CostCritic](../raster-counts/) and [full MPPI on the upstream warehouse map](../warehouse/).
